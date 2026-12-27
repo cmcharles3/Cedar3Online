@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cedar3 Tech | Printer E-Shop</title>
+        <style>
+            :root {
+                --primary: #004B87;
+                /* Cedar3 Deep Blue */
+                --tech: #0072CE;
+                /* Mid Tech Blue */
+                --sky: #7EC2EC;
+                /* Sky Accent */
+                --bg: #F4F7FA;
+                /* Clean light slate */
+                --card: #FFFFFF;
+                --text: #1E293B;
+                --muted: #64748B;
+                --radius-lg: 18px;
+                --radius-pill: 999px;
+            }
+
+            * {
+                box-sizing: border-box;
+                font-family: 'Segoe UI', system-ui, sans-serif;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+            }
+
+            /* Header */
+            header {
+                background: var(--primary);
+                color: #fff;
+                padding: 1rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+            }
+
+            .cart-pill {
+                background: var(--tech);
+                padding: 0.5rem 1.2rem;
+                border-radius: var(--radius-pill);
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+
+            /* Layout */
+            .shop-container {
+                max-width: 1280px;
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+                display: grid;
+                grid-template-columns: 260px 1fr;
+                gap: 2rem;
+            }
+
+            /* Filter Panel (Rounded) */
+            .filters {
+                background: var(--card);
+                padding: 1.5rem;
+                border-radius: var(--radius-lg);
+                box-shadow: 0 4px 16px rgba(0, 75, 135, 0.06);
+                height: fit-content;
+            }
+
+            .filters h3 {
+                margin-top: 0;
+                color: var(--primary);
+                font-size: 1.1rem;
+            }
+
+            .filter-group {
+                margin-bottom: 1.25rem;
+            }
+
+            .filter-group label {
+                display: block;
+                margin: 0.4rem 0;
+                font-size: 0.92rem;
+                cursor: pointer;
+            }
+
+            /* Product Grid */
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+                gap: 1.5rem;
+            }
+
+            /* Product Card (Soft Rounded Shape) */
+            .card {
+                background: var(--card);
+                border-radius: var(--radius-lg);
+                padding: 1.25rem;
+                box-shadow: 0 4px 18px rgba(0, 75, 135, 0.07);
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                border: 1px solid #E2E8F0;
+                transition: transform 0.2s, border-color 0.2s;
+            }
+
+            .card:hover {
+                transform: translateY(-4px);
+                border-color: var(--sky);
+            }
+
+            .sku-badge {
+                display: inline-block;
+                background: #E6F2FA;
+                color: var(--primary);
+                font-size: 0.75rem;
+                font-weight: 700;
+                padding: 0.25rem 0.7rem;
+                border-radius: var(--radius-pill);
+                margin-bottom: 0.75rem;
+            }
+
+            .card h4 {
+                margin: 0 0 0.5rem;
+                font-size: 1.05rem;
+                color: var(--text);
+            }
+
+            /* Rounded Spec Mini-Table */
+            .spec-table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 6px;
+                margin: 0.75rem 0;
+                font-size: 0.85rem;
+            }
+
+            .spec-table td {
+                background: #F8FAFC;
+                padding: 0.4rem 0.7rem;
+            }
+
+            .spec-table td:first-child {
+                border-radius: 10px 0 0 10px;
+                color: var(--muted);
+                font-weight: 600;
+            }
+
+            .spec-table td:last-child {
+                border-radius: 0 10px 10px 0;
+                text-align: right;
+                font-weight: 600;
+                color: var(--primary);
+            }
+
+            .price {
+                font-size: 1.35rem;
+                font-weight: 800;
+                color: var(--primary);
+                margin: 0.75rem 0;
+            }
+
+            .btn-row {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .btn {
+                flex: 1;
+                border: none;
+                padding: 0.65rem 1rem;
+                border-radius: var(--radius-pill);
+                font-weight: 600;
+                cursor: pointer;
+                transition: opacity 0.2s;
+            }
+
+            .btn-primary {
+                background: var(--tech);
+                color: #fff;
+            }
+
+            .btn-outline {
+                background: transparent;
+                border: 1.5px solid var(--primary);
+                color: var(--primary);
+            }
+
+            .btn:hover {
+                opacity: 0.9;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <header>
+            <div class="logo">Cedar3 Tech — Printer Store</div>
+            <div class="cart-pill" id="cartCount">Cart (0)</div>
+        </header>
+
+        <div class="shop-container">
+            <!-- Filters -->
+            <aside class="filters">
+                <h3>Filter Printers</h3>
+                <div class="filter-group">
+                    <strong>Technology</strong>
+                    <label><input type="checkbox" class="tech-filter" value="Ink Tank"> Ink Tank</label>
+                    <label><input type="checkbox" class="tech-filter" value="Laser"> Laser</label>
+                    <label><input type="checkbox" class="tech-filter" value="Inkjet"> Inkjet</label>
+                </div>
+                <div class="filter-group">
+                    <strong>Colour Mode</strong>
+                    <label><input type="checkbox" class="color-filter" value="Colour"> Colour</label>
+                    <label><input type="checkbox" class="color-filter" value="Mono"> Black &amp; White</label>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <main class="grid" id="productGrid"></main>
+        </div>
+
+        <script>
+            // Your independent catalog using Cedar3 SKUs (hpRef is for your internal buying only)
+            const products = [
+                {
+                    sku: "C3-INK-581",
+                    hpRef: "4A8D4A",
+                    name: "Smart Tank 581 All-in-One",
+                    tech: "Ink Tank",
+                    color: "Colour",
+                    size: "A4",
+                    functions: "Print / Copy / Scan",
+                    price: 3899
+                },
+                {
+                    sku: "C3-LAS-141",
+                    hpRef: "7MD73A",
+                    name: "Mono LaserJet MFP M141a",
+                    tech: "Laser",
+                    color: "Mono",
+                    size: "A4",
+                    functions: "Print / Copy / Scan",
+                    price: 4499
+                },
+                {
+                    sku: "C3-PRO-179",
+                    hpRef: "4ZB97A",
+                    name: "Color Laser 179fnw Business",
+                    tech: "Laser",
+                    color: "Colour",
+                    size: "A4",
+                    functions: "Print / Copy / Scan / Fax",
+                    price: 11499
+                },
+                {
+                    sku: "C3-OJP-8123",
+                    hpRef: "405W0C",
+                    name: "OfficeJet Pro 8123 Wireless",
+                    tech: "Inkjet",
+                    color: "Colour",
+                    size: "A4",
+                    functions: "Print / Copy / Scan",
+                    price: 2799
+                }
+            ];
+
+            let cart = 0;
+
+            function renderProducts(list) {
+                const grid = document.getElementById("productGrid");
+                grid.innerHTML = list.map(p => `
+      <div class="card">
+        <div>
+          <span class="sku-badge">${p.sku}</span>
+          <h4>${p.name}</h4>
+          <table class="spec-table">
+            <tr><td>Technology</td><td>${p.tech}</td></tr>
+            <tr><td>Output</td><td>${p.color}</td></tr>
+            <tr><td>Paper Size</td><td>${p.size}</td></tr>
+            <tr><td>Functions</td><td>${p.functions}</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="price">R ${p.price.toLocaleString("en-ZA")}</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="addToCart()">Add to Cart</button>
+            <button class="btn btn-outline" onclick="alert('Internal Ref: ${p.hpRef}\\nUse this code when ordering from supplier.')">Info</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+            }
+
+            function addToCart() {
+                cart++;
+                document.getElementById("cartCount").textContent = `Cart (${cart})`;
+            }
+
+            function applyFilters() {
+                const techChecked = [...document.querySelectorAll(".tech-filter:checked")].map(el => el.value);
+                const colorChecked = [...document.querySelectorAll(".color-filter:checked")].map(el => el.value);
+
+                const filtered = products.filter(p => {
+                    const techOk = !techChecked.length || techChecked.includes(p.tech);
+                    const colorOk = !colorChecked.length || colorChecked.includes(p.color);
+                    return techOk && colorOk;
+                });
+                renderProducts(filtered);
+            }
+
+            document.querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", applyFilters));
+            renderProducts(products);
+        </script>
+
+    </body>
+
+</html>
